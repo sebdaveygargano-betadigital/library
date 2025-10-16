@@ -1,0 +1,204 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "loanapp1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.19.1",
+      "toolsId": "349ac20f-12c1-46e6-bc2d-7f4b8628f8af"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/LoanService/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "loans-upload": {
+          "semanticObject": "loans",
+          "action": "upload",
+          "title": "{{loans-upload.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.141.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "loanapp1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "LoansList",
+          "target": "LoansList"
+        },
+        {
+          "pattern": "Loans({key}):?query:",
+          "name": "LoansObjectPage",
+          "target": "LoansObjectPage"
+        },
+        {
+          "pattern": "Loans({key})/items({key2}):?query:",
+          "name": "LoanItemsObjectPage",
+          "target": "LoanItemsObjectPage"
+        }
+      ],
+      "targets": {
+        "LoansList": {
+          "type": "Component",
+          "id": "LoansList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Loans",
+              "variantManagement": "Page",
+              "navigation": {
+                "Loans": {
+                  "detail": {
+                    "route": "LoansObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  },
+                  "actions": {
+                    "uploadloanpdf": {
+                      "press": "loanapp1.ext.controller.FileUploader.UploadPDFFile",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Upload Loan (PDF)"
+                    },
+                    "uploadloanjson": {
+                      "press": "loanapp1.ext.controller.FileUploader.UploadJSONFile",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Upload Loan (JSON)"
+                    }
+                  }
+                },
+                "": {
+                  "actions": {
+                    "uploadPDF": {
+                      "press": "loanapp1.ext.controller.UploadFile.UploadPDFFile",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "Upload Loan (PDF)"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "LoansObjectPage": {
+          "type": "Component",
+          "id": "LoansObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Loans",
+              "navigation": {
+                "items": {
+                  "detail": {
+                    "route": "LoanItemsObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "LoanItemsObjectPage": {
+          "type": "Component",
+          "id": "LoanItemsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Loans/items"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
